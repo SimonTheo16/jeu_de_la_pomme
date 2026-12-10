@@ -32,25 +32,6 @@ Clic gauche (sur le bouton Recommencer) : Lancer une nouvelle partie après un G
 
 Comment modifier ou personnaliser les contrôles
 
-Si vous souhaitez changer les touches de déplacement (par exemple pour utiliser les touches Q et D, ou A et D) ou ajouter d'autres raccourcis (comme la touche Espace ou Entrée pour recommencer) :
-
-Ouvrez le fichier GameController.java.
-
-Repérez la méthode keyPressed(KeyEvent e) dans le KeyAdapter.
-
-Modifiez ou ajoutez des conditions sur e.getKeyCode() :
-
-Pour ajouter Q (gauche) et D (droite) :
-
-if (e.getKeyCode() == KeyEvent.VK_LEFT || e.getKeyCode() == KeyEvent.VK_Q) {
-    model.moveBasketLeft();
-} else if (e.getKeyCode() == KeyEvent.VK_RIGHT || e.getKeyCode() == KeyEvent.VK_D) {
-    model.moveBasketRight(view.getWidth());
-}
-
-
-Astuce de dépannage : Si les touches ne répondent pas au lancement du jeu, cliquez une fois à l'intérieur de la fenêtre pour lui redonner le focus clavier (géré par setFocusable(true) dans GameView.java).
-
 Architecture du projet
 
 Le projet est structuré en 4 classes principales :
@@ -81,14 +62,3 @@ javac *.java
 Lancez le jeu :
 
 java Main
-
-
-Idées d'améliorations futures
-
-Ajouter des effets sonores lors de la capture d'une pomme ou d'un Game Over.
-
-Implémenter un système de sauvegarde du meilleur score (High Score).
-
-Remplacer les formes géométriques par des sprites (images) pour le panier, les pommes et l'arrière-plan.
-
-Ajouter des pommes spéciales (ex: pomme dorée pour des points bonus, pomme pourrie à éviter).
